@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMANG'S STORE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
+header{background:#131921;color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold;color:#ffcc00}
+.search{flex:1;min-width:180px;padding:12px;border:0;border-radius:5px}
+.cart{color:white;font-weight:bold}
+nav{background:#232f3e;padding:13px 5%;display:flex;gap:25px;overflow-x:auto}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+.hero{margin:20px auto;background:linear-gradient(120deg,#172b4d,#007b83);color:white;padding:55px 25px;text-align:center;max-width:1200px;border-radius:10px}
+.hero h1{font-size:36px;margin-bottom:12px}
+.hero p{margin-bottom:20px}
+.hero button{background:#ffcc00;padding:12px 25px;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+h2{margin:25px 5% 15px}
+.categories{display:flex;gap:12px;overflow-x:auto;padding:10px 5%}
+.category{background:white;padding:18px 25px;border-radius:9px;text-align:center;min-width:115px;font-weight:bold}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:15px;padding:10px 5% 35px}
+.product{background:white;padding:12px;border-radius:9px;text-align:center;box-shadow:0 2px 8px #ddd}
+.product img{width:100%;height:155px;object-fit:contain}
+.product h3{font-size:16px;margin:10px 0}
+.price{font-size:19px;font-weight:bold;color:#087c43;margin:8px}
+.product button{background:#ffcc00;border:0;padding:10px 15px;border-radius:5px;cursor:pointer;width:100%}
+footer{background:#131921;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">UMANG'S STORE</div>
+<input class="search" id="search" placeholder="Search products..." oninput="searchProducts()">
+<div class="cart">🛒 Cart: <span id="count">0</span></div>
+</header>
+<nav>
+<a href="#">Home</a><a href="#categories">Categories</a><a href="#products">Shop</a><a href="#footer">Contact</a>
+</nav>
+<section class="hero">
+<h1>Welcome to UMANG'S STORE</h1>
+<p>Everything You Need, All in One Place.</p>
+<button onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
+</section>
+<h2 id="categories">Shop by Category</h2>
+<div class="categories">
+<div class="category">👕 Fashion</div>
+<div class="category">📱 Electronics</div>
+<div class="category">👟 Shoes</div>
+<div class="category">⌚ Watches</div>
+<div class="category">🏠 Home</div>
+<div class="category">💄 Beauty</div>
+<div class="category">🧸 Toys</div>
+</div>
+<h2 id="products">Featured Products</h2>
+<div class="products" id="productList">
+<div class="product"><img src="https://placehold.co/300x200?text=T-Shirt"><h3>Classic T-Shirt</h3><p class="price">₹499</p><button onclick="addCart()">Add to Cart</button></div>
+<div class="product"><img src="https://placehold.co/300x200?text=Watch"><h3>Stylish Watch</h3><p class="price">₹999</p><button onclick="addCart()">Add to Cart</button></div>
+<div class="product"><img src="https://placehold.co/300x200?text=Headphones"><h3>Wireless Headphones</h3><p class="price">₹799</p><button onclick="addCart()">Add to Cart</button></div>
+<div class="product"><img src="https://placehold.co/300x200?text=Shoes"><h3>Casual Shoes</h3><p class="price">₹1299</p><button onclick="addCart()">Add to Cart</button></div>
+<div class="product"><img src="https://placehold.co/300x200?text=Backpack"><h3>Travel Backpack</h3><p class="price">₹699</p><button onclick="addCart()">Add to Cart</button></div>
+<div class="product"><img src="https://placehold.co/300x200?text=Speaker"><h3>Bluetooth Speaker</h3><p class="price">₹899</p><button onclick="addCart()">Add to Cart</button></div>
+</div>
+<footer id="footer">
+<h3>UMANG'S STORE</h3>
+<p>Everything You Need, All in One Place.</p>
+<p>© 2026 UMANG'S STORE. All Rights Reserved.</p>
+</footer>
+<script>
+let count=0;
+function addCart(){
+count++;
+document.getElementById('count').innerText=count;
+alert('Product added to cart!');
+}
+function searchProducts(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=p.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
