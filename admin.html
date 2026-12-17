@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umang Store - Admin Panel</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header>
+    <h1>UMANG STORE</h1>
+    <p>Admin Dashboard</p>
+  </header>
+
+  <main>
+    <section id="loginSection" class="panel">
+      <h2>Admin Login</h2>
+      <input id="email" type="email" placeholder="Admin Email">
+      <input id="password" type="password" placeholder="Password">
+      <button id="loginBtn">Login</button>
+      <p id="loginMessage"></p>
+    </section>
+
+    <section id="dashboard" class="panel" hidden>
+      <div class="topbar">
+        <h2>Manage Products</h2>
+        <button id="logoutBtn" class="danger">Logout</button>
+      </div>
+
+      <h3>Add / Edit Product</h3>
+      <form id="productForm">
+        <input id="productName" placeholder="Product Name" required>
+        <textarea id="description" placeholder="Product Description"></textarea>
+        <input id="price" type="number" min="0" step="0.01" placeholder="Price ₹" required>
+        <input id="stock" type="number" min="0" step="1" placeholder="Stock" required>
+        <input id="category" placeholder="Category">
+        <label>Product Photo</label>
+        <input id="productImage" type="file" accept="image/*">
+        <button type="submit" id="saveBtn">Add Product</button>
+        <button type="button" id="cancelEditBtn" class="secondary" hidden>Cancel Edit</button>
+        <p id="formMessage"></p>
+      </form>
+
+      <h3>All Products</h3>
+      <div id="productsList">Loading products...</div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
