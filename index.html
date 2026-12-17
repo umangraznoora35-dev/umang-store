@@ -4,83 +4,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UMANG'S STORE</title>
+<title>UMANG'S STORE | Online Shopping</title>
+<meta name="description" content="Shop fashion, electronics, shoes, home products and more at UMANG'S STORE.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
-header{background:#131921;color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:bold;color:#ffcc00}
-.search{flex:1;min-width:180px;padding:12px;border:0;border-radius:5px}
-.cart{color:white;font-weight:bold}
-nav{background:#232f3e;padding:13px 5%;display:flex;gap:25px;overflow-x:auto}
-nav a{color:white;text-decoration:none;white-space:nowrap}
-.hero{margin:20px auto;background:linear-gradient(120deg,#172b4d,#007b83);color:white;padding:55px 25px;text-align:center;max-width:1200px;border-radius:10px}
-.hero h1{font-size:36px;margin-bottom:12px}
-.hero p{margin-bottom:20px}
-.hero button{background:#ffcc00;padding:12px 25px;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
-h2{margin:25px 5% 15px}
-.categories{display:flex;gap:12px;overflow-x:auto;padding:10px 5%}
-.category{background:white;padding:18px 25px;border-radius:9px;text-align:center;min-width:115px;font-weight:bold}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:15px;padding:10px 5% 35px}
-.product{background:white;padding:12px;border-radius:9px;text-align:center;box-shadow:0 2px 8px #ddd}
-.product img{width:100%;height:155px;object-fit:contain}
-.product h3{font-size:16px;margin:10px 0}
-.price{font-size:19px;font-weight:bold;color:#087c43;margin:8px}
-.product button{background:#ffcc00;border:0;padding:10px 15px;border-radius:5px;cursor:pointer;width:100%}
-footer{background:#131921;color:white;text-align:center;padding:25px}
+body{font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
+a{text-decoration:none;color:inherit}
+.top{background:#131921;color:white;padding:15px 5%;display:flex;align-items:center;gap:22px;justify-content:space-between;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:#ffcc00;white-space:nowrap}
+.search{display:flex;flex:1;min-width:180px}
+.search input{width:100%;padding:13px;border:0;border-radius:5px 0 0 5px;outline:none}
+.search button{background:#ffcc00;border:0;padding:0 18px;border-radius:0 5px 5px 0;cursor:pointer}
+.header-links{display:flex;gap:17px;font-size:14px;align-items:center}
+.cart-btn{background:#ffcc00;padding:11px 14px;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+nav{background:#232f3e;color:white;padding:14px 5%;display:flex;gap:24px;overflow-x:auto}
+nav a{white-space:nowrap;font-size:14px}
+nav a:hover{color:#ffcc00}
+.hero{margin:20px auto;max-width:1250px;min-height:260px;border-radius:12px;padding:55px 7%;background:linear-gradient(110deg,#172b4d,#087c83);color:white;display:flex;align-items:center}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{font-size:17px;margin-bottom:23px}
+.shop-btn{background:#ffcc00;border:0;border-radius:5px;padding:13px 25px;font-weight:bold;cursor:pointer}
+.section{max-width:1250px;margin:25px auto;padding:0 15px}
+.section-title{font-size:23px;margin-bottom:17px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.category{background:white;padding:20px 8px;border-radius:10px;text-align:center;cursor:pointer;box-shadow:0 2px 7px #ddd}
+.category:hover{transform:translateY(-3px);background:#fff8dc}
+.category .emoji{font-size:30px;margin-bottom:9px}
+.category p{font-weight:bold;font-size:13px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar select{padding:10px;border:1px solid #ddd;border-radius:5px;background:white}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.product{background:white;border-radius:10px;padding:12px;box-shadow:0 2px 7px #ddd;position:relative}
+.product img{width:100%;height:175px;object-fit:contain;background:#fafafa;border-radius:6px}
+.product h3{font-size:15px;margin:12px 0 8px;min-height:35px}
+.price{font-size:20px;font-weight:bold;color:#087c43;margin:8px 0}
+.old{font-size:12px;color:#888;text-decoration:line-through}
+.add{background:#ffcc00;border:0;padding:11px;width:100%;border-radius:5px;font-weight:bold;cursor:pointer;margin-top:9px}
+.add:hover,.shop-btn:hover{background:#f0b800}
+.empty{text-align:center;padding:35px;grid-column:1/-1;color:#777}
+footer{background:#131921;color:white;margin-top:45px;padding:35px 6%;text-align:center}
+footer h2{color:#ffcc00;margin-bottom:12px}
+footer p{margin:8px;color:#ddd}
+.cart-panel{position:fixed;right:-420px;top:0;width:min(390px,100%);height:100%;background:white;z-index:10;padding:20px;box-shadow:0 0 20px #777;transition:.3s;overflow-y:auto}
+.cart-panel.open{right:0}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{border:0;background:#eee;padding:9px 13px;cursor:pointer;border-radius:5px}
+.cart-item{padding:13px 0;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:10px}
+.cart-item button{border:0;color:red;background:none;cursor:pointer}
+.cart-total{font-size:20px;font-weight:bold;margin:20px 0}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:9}
+.overlay.show{display:block}
+.notice{text-align:center;padding:12px;background:#e7f5eb;color:#176b36;display:none}
+@media(max-width:750px){
+ .top{gap:12px;padding:13px 4%}
+ .logo{font-size:21px}
+ .header-links{width:100%;justify-content:space-between}
+ .hero{margin:12px;padding:38px 22px;min-height:220px}
+ .hero h1{font-size:29px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product{padding:9px}
+ .product img{height:135px}
+ .section-title{font-size:20px}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">UMANG'S STORE</div>
-<input class="search" id="search" placeholder="Search products..." oninput="searchProducts()">
-<div class="cart">🛒 Cart: <span id="count">0</span></div>
+
+<header class="top">
+ <a class="logo" href="#">UMANG'S STORE</a>
+ <div class="search">
+  <input id="search" placeholder="Search products..." oninput="renderProducts()">
+  <button onclick="renderProducts()">🔍</button>
+ </div>
+ <div class="header-links">
+  <span>Welcome to Store</span>
+  <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+ </div>
 </header>
+
 <nav>
-<a href="#">Home</a><a href="#categories">Categories</a><a href="#products">Shop</a><a href="#footer">Contact</a>
+ <a href="#">Home</a>
+ <a href="#categories">Categories</a>
+ <a href="#products">All Products</a>
+ <a href="#footer">Contact</a>
 </nav>
+
+<div class="notice" id="notice"></div>
+
 <section class="hero">
-<h1>Welcome to UMANG'S STORE</h1>
-<p>Everything You Need, All in One Place.</p>
-<button onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
+ <div>
+  <h1>Everything You Need!</h1>
+  <p>Discover amazing products at great prices.</p>
+  <button class="shop-btn" onclick="document.getElementById('products').scrollIntoView()">SHOP NOW →</button>
+ </div>
 </section>
-<h2 id="categories">Shop by Category</h2>
-<div class="categories">
-<div class="category">👕 Fashion</div>
-<div class="category">📱 Electronics</div>
-<div class="category">👟 Shoes</div>
-<div class="category">⌚ Watches</div>
-<div class="category">🏠 Home</div>
-<div class="category">💄 Beauty</div>
-<div class="category">🧸 Toys</div>
-</div>
-<h2 id="products">Featured Products</h2>
-<div class="products" id="productList">
-<div class="product"><img src="https://placehold.co/300x200?text=T-Shirt"><h3>Classic T-Shirt</h3><p class="price">₹499</p><button onclick="addCart()">Add to Cart</button></div>
-<div class="product"><img src="https://placehold.co/300x200?text=Watch"><h3>Stylish Watch</h3><p class="price">₹999</p><button onclick="addCart()">Add to Cart</button></div>
-<div class="product"><img src="https://placehold.co/300x200?text=Headphones"><h3>Wireless Headphones</h3><p class="price">₹799</p><button onclick="addCart()">Add to Cart</button></div>
-<div class="product"><img src="https://placehold.co/300x200?text=Shoes"><h3>Casual Shoes</h3><p class="price">₹1299</p><button onclick="addCart()">Add to Cart</button></div>
-<div class="product"><img src="https://placehold.co/300x200?text=Backpack"><h3>Travel Backpack</h3><p class="price">₹699</p><button onclick="addCart()">Add to Cart</button></div>
-<div class="product"><img src="https://placehold.co/300x200?text=Speaker"><h3>Bluetooth Speaker</h3><p class="price">₹899</p><button onclick="addCart()">Add to Cart</button></div>
-</div>
+
+<section class="section" id="categories">
+ <h2 class="section-title">Shop by Categories</h2>
+ <div class="categories" id="categoryList">
+  <div class="category" onclick="selectCategory('all')"><div class="emoji">🛍️</div><p>All Products</p></div>
+  <div class="category" onclick="selectCategory('fashion')"><div class="emoji">👕</div><p>Fashion</p></div>
+  <div class="category" onclick="selectCategory('electronics')"><div class="emoji">📱</div><p>Electronics</p></div>
+  <div class="category" onclick="selectCategory('shoes')"><div class="emoji">👟</div><p>Shoes</p></div>
+  <div class="category" onclick="selectCategory('watches')"><div class="emoji">⌚</div><p>Watches</p></div>
+  <div class="category" onclick="selectCategory('home-kitchen')"><div class="emoji">🏠</div><p>Home</p></div>
+  <div class="category" onclick="selectCategory('beauty')"><div class="emoji">💄</div><p>Beauty</p></div>
+  <div class="category" onclick="selectCategory('grocery')"><div class="emoji">🛒</div><p>Grocery</p></div>
+ </div>
+</section>
+
+<section class="section" id="products">
+ <div class="toolbar">
+  <h2 class="section-title">Featured Products</h2>
+  <select id="sort" onchange="renderProducts()">
+   <option value="default">Sort Products</option>
+   <option value="low">Price: Low to High</option>
+   <option value="high">Price: High to Low</option>
+  </select>
+ </div>
+ <div class="products" id="productList">
+  <div class="empty">Loading products...</div>
+ </div>
+</section>
+
 <footer id="footer">
-<h3>UMANG'S STORE</h3>
-<p>Everything You Need, All in One Place.</p>
-<p>© 2026 UMANG'S STORE. All Rights Reserved.</p>
+ <h2>UMANG'S STORE</h2>
+ <p>Everything You Need, All in One Place.</p>
+ <p>Online Shopping | Fashion | Electronics | Home</p>
+ <p>© 2026 UMANG'S STORE. All Rights Reserved.</p>
 </footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+ <div class="cart-head">
+  <h2>🛒 Your Cart</h2>
+  <button class="close" onclick="closeCart()">✕</button>
+ </div>
+ <div id="cartItems"></div>
+ <div class="cart-total">Total: ₹<span id="total">0</span></div>
+ <p style="font-size:12px;color:#777">Checkout and payment will be added after customer accounts and order security are configured.</p>
+</aside>
+
 <script>
-let count=0;
-function addCart(){
-count++;
-document.getElementById('count').innerText=count;
-alert('Product added to cart!');
+// Supabase public project configuration
+// Replace these two placeholders using Supabase Project API settings.
+const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_OR_ANON_KEY";
+let products = [];
+let selectedCategory = "all";
+let cart = JSON.parse(localStorage.getItem("umang_cart") || "[]");
+
+const demoProducts = [
+ {id:"demo1",name:"Classic T-Shirt",price:499,image_url:"https://placehold.co/400x300?text=T-Shirt",categories:{slug:"fashion"}},
+ {id:"demo2",name:"Smart Watch",price:999,image_url:"https://placehold.co/400x300?text=Watch",categories:{slug:"watches"}},
+ {id:"demo3",name:"Wireless Headphones",price:799,image_url:"https://placehold.co/400x300?text=Headphones",categories:{slug:"electronics"}},
+ {id:"demo4",name:"Casual Shoes",price:1299,image_url:"https://placehold.co/400x300?text=Shoes",categories:{slug:"shoes"}},
+ {id:"demo5",name:"Travel Backpack",price:699,image_url:"https://placehold.co/400x300?text=Bag",categories:{slug:"fashion"}},
+ {id:"demo6",name:"Home Decor",price:899,image_url:"https://placehold.co/400x300?text=Home",categories:{slug:"home-kitchen"}}
+];
+
+async function loadProducts(){
+ try{
+  if(SUPABASE_URL.includes("YOUR_PROJECT_ID") || SUPABASE_KEY.includes("YOUR_")){
+   throw new Error("Demo mode");
+  }
+
+  const response = await fetch(
+   SUPABASE_URL + "/rest/v1/products?select=id,name,price,image_url,is_active,categories(slug)&is_active=eq.true",
+   {headers:{
+    "apikey":SUPABASE_KEY,
+    "Authorization":"Bearer "+SUPABASE_KEY
+   }}
+  );
+
+  if(!response.ok) throw new Error("Database unavailable");
+
+  products = await response.json();
+  if(!Array.isArray(products)) throw new Error("Invalid data");
+ }catch(error){
+  products = demoProducts;
+  console.log("Showing demo products:",error.message);
+ }
+ renderProducts();
 }
-function searchProducts(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.product').forEach(p=>{
-p.style.display=p.innerText.toLowerCase().includes(q)?'block':'none';
-});
+
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>{
+  const category=p.categories?.slug || "";
+  return (p.name || "").toLowerCase().includes(q) &&
+   (selectedCategory==="all" || category===selectedCategory);
+ });
+
+ const sort=document.getElementById("sort").value;
+ if(sort==="low") list.sort((a,b)=>Number(a.price)-Number(b.price));
+ if(sort==="high") list.sort((a,b)=>Number(b.price)-Number(a.price));
+
+ const container=document.getElementById("productList");
+ if(!list.length){
+  container.innerHTML='<div class="empty">No products found.</div>';
+  return;
+ }
+
+ container.innerHTML=list.map(p=>`
+  <article class="product">
+   <img src="${safe(p.image_url || "https://placehold.co/400x300?text=Product")}" alt="${safe(p.name)}" loading="lazy">
+   <h3>${safe(p.name)}</h3>
+   <div class="price">₹${Number(p.price).toLocaleString("en-IN")}</div>
+   <button class="add" onclick="addCart('${safe(p.id)}')">Add to Cart 🛒</button>
+  </article>
+ `).join("");
 }
+
+function safe(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function selectCategory(slug){
+ selectedCategory=slug;
+ renderProducts();
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function addCart(id){
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p)return;
+ const found=cart.find(x=>String(x.id)===String(id));
+ if(found) found.qty++;
+ else cart.push({id:p.id,name:p.name,price:Number(p.price),qty:1});
+ saveCart();
+ showNotice("Product added to your cart!");
+}
+
+function saveCart(){
+ localStorage.setItem("umang_cart",JSON.stringify(cart));
+ updateCart();
+}
+
+function updateCart(){
+ document.getElementById("count").innerText=cart.reduce((n,p)=>n+p.qty,0);
+ document.getElementById("total").innerText=cart.reduce((n,p)=>n+p.price*p.qty,0).toLocaleString("en-IN");
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`
+  <div class="cart-item">
+   <div><b>${safe(p.name)}</b><br>₹${p.price} × ${p.qty}</div>
+   <button onclick="removeCart('${safe(p.id)}')">Remove</button>
+  </div>
+ `).join(""):'<p>Your cart is empty.</p>';
+}
+
+function removeCart(id){
+ cart=cart.filter(p=>String(p.id)!==String(id));
+ saveCart();
+}
+
+function openCart(){
+ document.getElementById("cartPanel").classList.add("open");
+ document.getElementById("overlay").classList.add("show");
+}
+function closeCart(){
+ document.getElementById("cartPanel").classList.remove("open");
+ document.getElementById("overlay").classList.remove("show");
+}
+function showNotice(msg){
+ const n=document.getElementById("notice");
+ n.innerText=msg;n.style.display="block";
+ setTimeout(()=>n.style.display="none",2200);
+}
+
+updateCart();
+loadProducts();
 </script>
 </body>
 </html>
